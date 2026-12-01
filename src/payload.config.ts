@@ -1,5 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vi } from '@payloadcms/translations/languages/vi'
 import path from 'path'
@@ -16,6 +17,7 @@ import { Promotions } from './collections/Promotions'
 import { Stores } from './collections/Stores'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -34,7 +36,8 @@ if (IS_PROD) {
 // Máy dev dùng SQLite cho nhẹ. Production (VPS tại Việt Nam) đặt DATABASE_URL=postgres://...
 const dbUrl = process.env.DATABASE_URL || 'file:./tram-ga-ran.db'
 const db = dbUrl.startsWith('postgres')
-  ? postgresAdapter({ pool: { connectionString: dbUrl } })
+  ? // prodMigrations: máy chủ (VPS hoặc Vercel) tự áp migration trong src/migrations khi khởi động
+    postgresAdapter({ pool: { connectionString: dbUrl }, prodMigrations: migrations })
   : sqliteAdapter({ client: { url: dbUrl } })
 
 export default buildConfig({
@@ -52,5 +55,9 @@ export default buildConfig({
   db,
   sharp,
   graphQL: { disablePlaygroundInProduction: true },
+  // Trên Vercel ổ đĩa chỉ đọc: ảnh tải lên lưu ở Vercel Blob (chỉ bật khi có token)
+  plugins: process.env.BLOB_READ_WRITE_TOKEN
+    ? [vercelBlobStorage({ collections: { media: true }, token: process.env.BLOB_READ_WRITE_TOKEN })]
+    : [],
   i18n: { supportedLanguages: { vi }, fallbackLanguage: 'vi' },
 })

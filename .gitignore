@@ -58,3 +58,4 @@ node_modules/
 *.bak
 *.zip
 /qa
+.env*
