@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+media
+.next
+node_modules
+tsconfig.tsbuildinfo
+qa
