@@ -1,0 +1,18 @@
+# /etc/systemd/system/tramgaron.service
+[Unit]
+Description=Trạm Gà Ròn web (Next.js + Payload)
+After=network.target postgresql.service
+
+[Service]
+User=tramgaron
+WorkingDirectory=/srv/tramgaron/app
+EnvironmentFile=/srv/tramgaron/.env
+Environment=NODE_ENV=production PORT=3000 HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node .next/standalone/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

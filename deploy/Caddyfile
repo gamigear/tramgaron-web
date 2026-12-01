@@ -1,0 +1,14 @@
+# /etc/caddy/Caddyfile – Trạm Gà Ròn
+tramgaron.com, www.tramgaron.com {
+	encode zstd gzip
+	@www host www.tramgaron.com
+	redir @www https://tramgaron.com{uri} permanent
+
+	reverse_proxy 127.0.0.1:3000 {
+		# BẮT BUỘC: ghi đè IP khách, web dùng header này để giới hạn số đơn
+		header_up X-Real-IP {remote_host}
+	}
+	request_body {
+		max_size 12MB
+	}
+}
