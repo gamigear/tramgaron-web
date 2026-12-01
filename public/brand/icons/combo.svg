@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Combo</title>
+  <path d="M8 26 h28 l-3 28 h-22 z" fill="#FC4611" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M10 26 c0 -8 6 -12 12 -10 c4 -6 12 -4 13 4 l1 6" fill="#FDA402" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M17 36 h10" stroke="#FEF4EB" stroke-width="4" stroke-linecap="round"/>
+  <path d="M38 24 h18 l-3 30 h-12 z" fill="#FDBB03" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 24 l3 -12 h5" fill="none" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>

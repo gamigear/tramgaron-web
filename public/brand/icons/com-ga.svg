@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Cơm gà</title>
+  <path d="M10 32 h44 c0 12 -9 20 -22 20 s-22 -8 -22 -20 z" fill="#FC6C04" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 32 c0 -10 8 -16 18 -16 s18 6 18 16" fill="#FEF4EB" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 22 c4 -4 12 -2 13 4 c2 3 0 6 -3 6 h-12 c-3 -2 -2 -8 2 -10 z" fill="#FDA402" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M20 26 h2 M24 22 h2 M19 30 h2" stroke="#401102" stroke-width="3" stroke-linecap="round"/></svg>

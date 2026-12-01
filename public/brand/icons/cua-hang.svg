@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Cửa hàng</title>
+  <path d="M12 28 v26 h40 v-26" fill="#FEF4EB" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8 28 l5 -16 h38 l5 16 c0 4 -4 6 -8 6 s-8 -2 -8 -6 c0 4 -4 6 -8 6 s-8 -2 -8 -6 c0 4 -4 6 -8 6 s-8 -2 -8 -6 z" fill="#FC6C04" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24 12 l-2 16 M40 12 l2 16" stroke="#401102" stroke-width="3"/>
+  <path d="M26 54 v-12 h12 v12" fill="#FDBB03" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>

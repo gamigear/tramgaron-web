@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Đặt trước</title>
+  <rect x="10" y="14" width="44" height="40" rx="7" fill="#FEF4EB" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M10 26 v-5 a7 7 0 0 1 7 -7 h30 a7 7 0 0 1 7 7 v5 z" fill="#FC6C04" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 8 v10 M42 8 v10" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 40 l6 6 l12 -12" fill="none" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>

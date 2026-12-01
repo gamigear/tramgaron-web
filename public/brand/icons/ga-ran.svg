@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Gà rán</title>
+  <path d="M38 36 L49 47" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <path d="M46 44 a5 5 0 1 1 6 -2 a5 5 0 1 1 -2 6 z" fill="#FEF4EB" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M20 12 c8 -6 20 -2 22 8 c3 3 3 9 -1 12 c-2 5 -8 7 -12 6 c-4 3 -11 2 -14 -3 c-5 -2 -7 -8 -4 -12 c-2 -5 1 -10 6 -11 z" fill="#FDA402" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 21 q3 -3 6 0 M30 28 q3 -2 5 1 M19 29 q2 2 5 1" fill="none" stroke="#FC4611" stroke-width="2.5" stroke-linecap="round"/></svg>

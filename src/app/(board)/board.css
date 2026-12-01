@@ -1,0 +1,67 @@
+/* Bảng menu cho TV ở quầy (1920×1080) và bản in (?in=1) */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #401102; color: #fef4eb; font-family: var(--font-display), 'Arial Narrow', sans-serif; overflow: hidden; }
+.board { height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 2.2vh 2.4vw; gap: 2vh; }
+.board__head { display: flex; align-items: center; justify-content: space-between; background: #fc6c04; border-radius: 18px; padding: 1.4vh 2vw; }
+.board__brand { font-size: 5.4vh; font-weight: 800; letter-spacing: 0.02em; }
+.board__brand b { color: #fdbb03; }
+.board__station { font-size: 3.6vh; font-weight: 700; background: #fdbb03; color: #401102; padding: 0.6vh 1.4vw; border-radius: 12px; }
+.board__cols { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 1.6vw; min-height: 0; }
+.board__col { background: #55210d; border-radius: 18px; padding: 1.8vh 1.4vw; overflow: hidden; }
+.board__col h2 { margin: 0 0 1.2vh; font-size: 4.4vh; color: #fdbb03; text-transform: uppercase; border-bottom: 3px solid #fdbb03; padding-bottom: 0.6vh; }
+.row { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 0.9vw; padding: 0.9vh 0; border-bottom: 1px dashed #7a3b1f; }
+.row__code { font-size: 3.4vh; font-weight: 800; background: #fdbb03; color: #401102; border-radius: 8px; padding: 0 0.6vw; }
+.row__name { font-size: 3.4vh; font-weight: 700; line-height: 1.1; }
+.row__name small { display: block; font-size: 2.1vh; font-weight: 600; color: #f1c9a8; }
+.row__price { font-size: 4vh; font-weight: 800; color: #fff; }
+.row--out { opacity: 0.35; }
+.row--out .row__price::after { content: ' · HẾT'; font-size: 2.4vh; color: #fdbb03; }
+.board__foot { display: flex; justify-content: space-between; align-items: center; font-size: 3vh; }
+.board__promo { background: #fdbb03; color: #401102; font-weight: 800; padding: 0.6vh 1.4vw; border-radius: 12px; }
+
+/* Bản in A3 ngang */
+.print body, body.print { background: #fff; color: #401102; overflow: visible; }
+body.print .board { height: auto; }
+body.print .board__col { background: #fef4eb; }
+body.print .row__name small { color: #6b6259; }
+body.print .row__price { color: #fc6c04; }
+@media print { @page { size: A3 landscape; margin: 8mm; } }
+
+/* ---------- /quan-ly: màn hình đơn ở quầy ---------- */
+body:has(.qm) { overflow: auto; background: #fef4eb; color: #401102; font-family: system-ui, sans-serif; }
+.qm { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.qm--center { text-align: center; padding-top: 15vh; }
+.qm h1 { font-family: var(--font-display), sans-serif; font-size: 1.8rem; margin: 0; }
+.qm-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.qm-tools { display: flex; gap: 12px; align-items: center; }
+.qm-me { font-size: 0.85rem; opacity: 0.7; }
+.qm-badge { background: #fc4611; color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 1rem; vertical-align: middle; animation: qmPulse 1s infinite alternate; }
+@keyframes qmPulse { to { opacity: 0.55; } }
+.qm-btn { display: inline-block; font: inherit; font-weight: 700; padding: 12px 18px; border-radius: 999px; border: 2px solid #401102; background: #fc6c04; color: #fff; cursor: pointer; text-decoration: none; min-height: 48px; }
+.qm-btn--ghost { background: #fff; color: #401102; }
+.qm-ok { font-weight: 700; color: #1d7a3a; }
+.qm-warn { background: #fff3cd; border-left: 5px solid #fdbb03; padding: 10px 14px; border-radius: 8px; }
+.qm-empty { opacity: 0.7; padding: 40px 0; text-align: center; font-size: 1.1rem; }
+.qm-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.qm-card { background: #fff; border: 2px solid #401102; border-radius: 16px; padding: 14px; display: grid; gap: 6px; }
+.qm-card--new { border-color: #fc4611; box-shadow: 0 0 0 4px rgba(252, 70, 17, 0.25); }
+.qm-card--ready { border-color: #22a04b; }
+.qm-row { display: flex; justify-content: space-between; align-items: center; }
+.qm-ref { font-size: 1.2rem; }
+.qm-st { font-weight: 800; font-size: 0.85rem; background: #401102; color: #fdbb03; border-radius: 6px; padding: 2px 8px; }
+.qm-card--new .qm-st { background: #fc4611; color: #fff; }
+.qm-time { font-size: 1.5rem; font-weight: 800; color: #fc6c04; }
+.qm-card ul { margin: 4px 0; padding-left: 18px; }
+.qm-note { background: #fef4eb; padding: 6px 10px; border-radius: 8px; }
+.qm-muted { font-size: 0.88rem; opacity: 0.75; }
+.qm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+/* Nhiều món một cột: bỏ mô tả, chữ gọn hơn để không tràn màn hình */
+.row__name, .row__code, .row__price { line-height: 1.05; }
+.board--dense .row__name small { display: none; }
+.board--dense .row { padding: 0.7vh 0; }
+.board--dense .row__name { font-size: 3vh; }
+.board--dense .row__code { font-size: 3vh; }
+.board--dense .row__price { font-size: 3.4vh; }
+.board--dense .board__col h2 { font-size: 3.8vh; line-height: 1.1; }

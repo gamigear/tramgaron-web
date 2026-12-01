@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Nước</title>
+  <path d="M18 20 h28 l-4 34 h-20 z" fill="#FDA402" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M16 20 h32" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34 20 l4 -12 h7" fill="none" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M21 32 h22" stroke="#FEF4EB" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="28" cy="42" r="2.5" fill="#FEF4EB"/><circle cx="36" cy="46" r="2" fill="#FEF4EB"/></svg>
