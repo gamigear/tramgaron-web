@@ -27,7 +27,7 @@ const rateLimited = (ip: string) => {
   return list.length > 5
 }
 
-const PHONE_RE = /^(0|\+84)(3|5|7|8|9)\d{8}$/
+const PHONE_RE = /^0(3|5|7|8|9)\d{8}$/
 const maskPhone = (p: string) => p.replace(/^(\+?\d{3})\d+(\d{3})$/, '$1****$2')
 
 async function verifyTurnstile(token: string | null, ip: string) {
@@ -75,7 +75,8 @@ export async function createOrder(_prev: OrderState, form: FormData): Promise<Or
     return fail('Chưa qua bước kiểm tra chống spam. Tải lại trang rồi thử lại.')
 
   const name = String(form.get('name') || '').trim().slice(0, 60)
-  const phone = String(form.get('phone') || '').replace(/[\s.-]/g, '')
+  // Chuẩn hoá: +84xxxxxxxxx và 84xxxxxxxxx → 0xxxxxxxxx, để giới hạn theo SĐT không bị lách
+  const phone = String(form.get('phone') || '').replace(/[\s.()-]/g, '').replace(/^(\+84|84)(?=\d{9}$)/, '0')
   const storeId = Number(form.get('store'))
   const pickup = String(form.get('pickup') || '') // "HH:MM" hôm nay, giờ VN
   const note = String(form.get('note') || '').trim().slice(0, 300)

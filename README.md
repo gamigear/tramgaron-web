@@ -21,3 +21,13 @@ npm run dev               # http://127.0.0.1:3100
 ## Production
 Bắt buộc `DATABASE_URL` (postgres), `PAYLOAD_SECRET` (≥32 ký tự), `NEXT_PUBLIC_SITE_URL`, `TURNSTILE_SECRET_KEY`;
 thiếu thì máy chủ dừng. Đặt máy chủ tại Việt Nam (dữ liệu khách đặt trước). Xem `.env.example`.
+
+### Caddy (bắt buộc)
+Web lấy IP khách từ `X-Real-IP` để giới hạn số đơn. Caddy phải ghi đè header này, nếu không khách tự gửi được:
+```
+tramgaron.com {
+  reverse_proxy 127.0.0.1:3000 {
+    header_up X-Real-IP {remote_host}
+  }
+}
+```
