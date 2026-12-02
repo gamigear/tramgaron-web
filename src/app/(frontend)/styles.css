@@ -300,3 +300,5 @@ body { background: var(--bg) url('/brand/doodle.svg') repeat; background-size: 3
 .card:hover .card__img--cut img { transform: scale(1.04); }
 .hero2__art img.hero2__food { width: min(760px, 94vw); filter: none; }
 .hero2__mascot { position: absolute; width: clamp(80px, 12vw, 150px) !important; right: max(4vw, calc(50% - 470px)); bottom: -6px; transform: rotate(8deg); }
+
+.pillbar__item img { width: 52px; height: 52px; object-fit: contain; }

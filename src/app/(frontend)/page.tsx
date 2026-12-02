@@ -5,7 +5,8 @@ import { ItemCard } from './components/Cards'
 import { MenuTabs } from './components/MenuTabs'
 
 // Bố cục theo mẫu chủ dự án gửi 02/12 (file 09 của @nghien-cuu-4ffc), nội dung và icon của Trạm Gà Ròn.
-const CAT_ICON: Record<string, string> = { combo: 'combo', 'ga-ran': 'ga-ran', 'com-ga': 'com-ga', 'mon-them': 'nuoc' }
+// icon danh mục do @ve-chatgpt-7644 vẽ mới (public/brand/danh-muc), không lấy từ mẫu
+const CAT_ICON: Record<string, string> = { combo: 'combo', 'ga-ran': 'ga-ran', 'com-ga': 'com-ga', 'mon-them': 'khoai', nuoc: 'nuoc' }
 
 // 4 thẻ dịch vụ: chỉ ghi điều quán làm thật (giao gần chờ chủ quán xác nhận nên chưa đưa vào)
 const SERVICES = [

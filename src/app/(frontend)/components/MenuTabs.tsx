@@ -19,7 +19,7 @@ export function MenuTabs({ tabs, panels }: { tabs: Tab[]; panels: Record<string,
             onClick={() => setActive(t.slug)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/brand/icons/${t.icon}.svg`} alt="" width={44} height={44} />
+            <img src={`/brand/danh-muc/${t.icon}.webp`} alt="" width={52} height={52} />
             <span>{t.name}</span>
           </button>
         ))}

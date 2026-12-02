@@ -90,7 +90,7 @@ export const categoryOf = (item: MenuItem): Category | null =>
   item.category && typeof item.category === 'object' ? item.category : null
 
 // Ảnh minh hoạ tạm (AI vẽ, đã tách nền) theo mã món, dùng khi món chưa có ảnh trong trang quản trị
-const STATIC_IMG: Record<string, string> = { G2: '/mon/g2.webp', G3: '/mon/g3.webp', R1: '/mon/r1.webp', R2: '/mon/r2.webp', C1: '/mon/c1.webp' }
+const STATIC_IMG: Record<string, string> = { G1: '/mon/g1.webp', G2: '/mon/g2.webp', G3: '/mon/g3.webp', R1: '/mon/r1.webp', R2: '/mon/r2.webp', C1: '/mon/c1.webp' }
 
 export const imageOf = (item: { image?: number | Media | null; code?: string; name?: string }, size: 'thumb' | 'card' | 'hero' = 'card') => {
   const m = item.image
