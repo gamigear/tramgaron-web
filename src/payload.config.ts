@@ -37,7 +37,7 @@ if (IS_PROD) {
 const dbUrl = process.env.DATABASE_URL || 'file:./tram-ga-ran.db'
 const db = dbUrl.startsWith('postgres')
   ? // prodMigrations: máy chủ (VPS hoặc Vercel) tự áp migration trong src/migrations khi khởi động
-    postgresAdapter({ pool: { connectionString: dbUrl }, prodMigrations: migrations })
+    postgresAdapter({ pool: { connectionString: dbUrl }, prodMigrations: migrations, push: false }) // không bao giờ tự đẩy schema lên Postgres; đổi schema bằng migration
   : sqliteAdapter({ client: { url: dbUrl } })
 
 export default buildConfig({
