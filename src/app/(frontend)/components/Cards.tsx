@@ -12,7 +12,10 @@ export function ItemCard({ item, storeId, hot }: { item: MenuItem; storeId?: num
       {hot && item.bestSeller ? <span className="tag-hot">Bán chạy</span> : item.isNew ? <span className="tag-new">Mới</span> : null}
       {out && <span className="out-badge">Tạm hết tại Trạm này</span>}
       {img ? (
-        <div className="card__img" style={{ backgroundImage: `url(${img.url})` }} role="img" aria-label={img.alt} />
+        <div className="card__img card__img--cut">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={img.url} alt={img.alt} loading="lazy" />
+        </div>
       ) : (
         <div className="card__img card__img--ph" aria-hidden>
           {/* eslint-disable-next-line @next/next/no-img-element */}

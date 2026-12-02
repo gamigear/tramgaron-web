@@ -89,8 +89,13 @@ export const isSoldOutAt = (item: MenuItem, storeId?: number | string | null) =>
 export const categoryOf = (item: MenuItem): Category | null =>
   item.category && typeof item.category === 'object' ? item.category : null
 
-export const imageOf = (item: { image?: number | Media | null }, size: 'thumb' | 'card' | 'hero' = 'card') => {
+// Ảnh minh hoạ tạm (AI vẽ, đã tách nền) theo mã món, dùng khi món chưa có ảnh trong trang quản trị
+const STATIC_IMG: Record<string, string> = { G2: '/mon/g2.webp', G3: '/mon/g3.webp', R1: '/mon/r1.webp', R2: '/mon/r2.webp', C1: '/mon/c1.webp' }
+
+export const imageOf = (item: { image?: number | Media | null; code?: string; name?: string }, size: 'thumb' | 'card' | 'hero' = 'card') => {
   const m = item.image
+  if ((!m || typeof m !== 'object') && item.code && STATIC_IMG[item.code])
+    return { url: STATIC_IMG[item.code], alt: `${item.name || item.code} (ảnh minh hoạ)`, cutout: true }
   if (!m || typeof m !== 'object') return null
   const url = m.sizes?.[size]?.url || m.url
   return url ? { url, alt: m.alt || '' } : null

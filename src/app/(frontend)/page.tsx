@@ -40,6 +40,8 @@ export default async function Home() {
   const tabs = cats
     .filter((c) => menu.some((m) => categoryOf(m)?.id === c.id))
     .map((c) => ({ slug: c.slug, name: c.name, icon: CAT_ICON[c.slug] || 'ga-ran' }))
+    // mở sẵn tab Gà rán như mẫu mở sẵn món chính
+    .sort((a, b) => (a.slug === 'ga-ran' ? -1 : b.slug === 'ga-ran' ? 1 : 0))
   const panels = Object.fromEntries(
     tabs.map((t) => [
       t.slug,
@@ -63,7 +65,8 @@ export default async function Home() {
         <div className="hero2__word" aria-hidden>GÀ RÒN</div>
         <div className="hero2__art">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/linh-vat.webp" alt="Chú Ròn – linh vật Trạm Gà Ròn" width={420} height={420} fetchPriority="high" />
+          <img src="/mon/hero.webp" alt="Gà rán, cơm gà, khoai tây và nước cam của Trạm Gà Ròn (ảnh minh hoạ)" width={1200} height={900} fetchPriority="high" className="hero2__food" />
+          <img src="/brand/linh-vat.webp" alt="" width={160} height={160} className="hero2__mascot" />
         </div>
         <h1 className="sr-only">{BRAND} – Gà rán giòn, cơm gà nóng. Ghé Trạm, nạp liền.</h1>
         <p className="hero2__lead">Gà rán giòn rụm & cơm gà nóng hổi – lấy liền tại quầy.</p>
@@ -120,7 +123,7 @@ export default async function Home() {
                   <div className="deal__img">
                     {img ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={img.url} alt={img.alt} loading="lazy" />
+                      <img src={img.url} alt={img.alt} />
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src="/brand/linh-vat.webp" alt="" loading="lazy" className="is-ph" />
