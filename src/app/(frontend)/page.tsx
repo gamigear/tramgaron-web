@@ -8,11 +8,11 @@ import { MenuTabs } from './components/MenuTabs'
 // icon danh mục do @ve-chatgpt-7644 vẽ mới (public/brand/danh-muc), không lấy từ mẫu
 const CAT_ICON: Record<string, string> = { combo: 'combo', 'ga-ran': 'ga-ran', 'com-ga': 'com-ga', 'mon-them': 'khoai', nuoc: 'nuoc' }
 
-// 4 thẻ dịch vụ: chỉ ghi điều quán làm thật (giao gần chờ chủ quán xác nhận nên chưa đưa vào)
+// 4 thẻ dịch vụ: chỉ ghi điều quán làm thật (giao gần 3 km chủ quán xác nhận 03/12; phí ship chưa có nên không ghi)
 const SERVICES = [
   { icon: 'uu-dai', title: 'Tiền mặt, quét QR', text: 'Trả tại quầy bằng tiền mặt hoặc chuyển khoản QR.' },
   { icon: 'dat-truoc', title: 'Gọi món bằng mã', text: 'Đọc mã G1, R2, C1… ở quầy, có món trong vài phút.' },
-  { icon: 'combo', title: 'Combo trưa', text: '11h–13h có combo cơm gà kèm nước cho dân văn phòng.' },
+  { icon: 'giao-gan', title: 'Giao gần 3 km', text: 'Gọi hoặc nhắn Zalo Trạm gần nhất. Giao trong khoảng 3 km, phí giao báo khi chốt đơn.', href: '/cua-hang' },
   { icon: 'cua-hang', title: 'Trạm gần bạn', text: 'Xem giờ mở cửa, chỉ đường và gọi Trạm gần nhất.', href: '/cua-hang' },
 ]
 

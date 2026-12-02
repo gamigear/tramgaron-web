@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Giao gần</title>
+  <rect x="8" y="16" width="20" height="18" rx="3" fill="#FC6C04" stroke="#401102" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M8 25 h20" stroke="#401102" stroke-width="3"/>
+  <path d="M10 42 h24 l6 -14 h6 l6 14" fill="none" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40 28 l-2 -8 h-4" fill="none" stroke="#401102" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="16" cy="46" r="6" fill="#FDBB03" stroke="#401102" stroke-width="4"/>
+  <circle cx="50" cy="46" r="6" fill="#FDBB03" stroke="#401102" stroke-width="4"/>
+  <path d="M2 30 h3 M2 38 h4" stroke="#FC6C04" stroke-width="3" stroke-linecap="round"/></svg>
