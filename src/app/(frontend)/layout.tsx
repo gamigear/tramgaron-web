@@ -37,6 +37,20 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         )}
         <header className="topbar">
           <div className="wrap topbar__in">
+            {/* Nút menu tròn kiểu mẫu: mở danh sách trang */}
+            <details className="drawer">
+              <summary className="roundbtn" aria-label="Mở menu">
+                <span /><span /><span />
+              </summary>
+              <nav className="drawer__panel" aria-label="Chính">
+                <Link href="/">Trang chủ</Link>
+                <Link href="/menu">Menu</Link>
+                <Link href="/khuyen-mai">Ưu đãi</Link>
+                <Link href="/cua-hang">Các Trạm</Link>
+                <Link href="/cau-chuyen">Câu chuyện</Link>
+                <Link href="/gioi-thieu">Liên hệ</Link>
+              </nav>
+            </details>
             <Link href="/" className="brand" aria-label={`${BRAND} – trang chủ`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/logo-ngang.webp" alt={BRAND} width={180} height={52} className="brand__logo" />
@@ -47,9 +61,17 @@ export default async function FrontendLayout({ children }: { children: React.Rea
               <Link href="/cua-hang">Các Trạm</Link>
               <Link href="/cau-chuyen">Câu chuyện</Link>
             </nav>
-            <Link href="/cua-hang" className="btn btn--sm btn--red topbar__cta">
-              Tìm Trạm
-            </Link>
+            {hotline ? (
+              <a href={`tel:${hotline}`} className="topbar__call" data-track="call">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/icons/goi.svg" alt="" width={22} height={22} /> Gọi đặt món
+              </a>
+            ) : (
+              <Link href="/cua-hang" className="topbar__call">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/icons/chi-duong.svg" alt="" width={22} height={22} /> Tìm Trạm
+              </Link>
+            )}
           </div>
         </header>
 

@@ -1,20 +1,24 @@
 import Link from 'next/link'
 
-import { BRAND, SITE_URL, getMenu, getPromotions, getSettings, getStores, hoursText } from '@/lib/data'
-import { ItemCard, StationCard, Ticket } from './components/Cards'
+import { BRAND, SITE_URL, categoryOf, getCategories, getMenu, getSettings, getStores, hoursText, imageOf, vnd } from '@/lib/data'
+import { ItemCard } from './components/Cards'
+import { MenuTabs } from './components/MenuTabs'
 
-// Nội dung theo file 05 của @nghien-cuu-4ffc. 3 ý "Vì sao" là bản mẫu, chờ chủ quán xác nhận.
-const WHY = [
-  { icon: 'ga-ran', title: 'Chiên mới mỗi mẻ', text: 'Gà ra chảo khi bạn gọi, giòn tới miếng cuối.' },
-  { icon: 'cay', title: 'Sốt nhà Trạm', text: 'Sốt cay, mắm tỏi, phô mai tự pha theo công thức riêng.' },
-  { icon: 'dat-truoc', title: 'Có món nhanh', text: 'Gọi theo mã món, nhận tại quầy trong vài phút.' },
+// Bố cục theo mẫu chủ dự án gửi 02/12 (file 09 của @nghien-cuu-4ffc), nội dung và icon của Trạm Gà Ròn.
+const CAT_ICON: Record<string, string> = { combo: 'combo', 'ga-ran': 'ga-ran', 'com-ga': 'com-ga', 'mon-them': 'nuoc' }
+
+// 4 thẻ dịch vụ: chỉ ghi điều quán làm thật (giao gần chờ chủ quán xác nhận nên chưa đưa vào)
+const SERVICES = [
+  { icon: 'uu-dai', title: 'Tiền mặt, quét QR', text: 'Trả tại quầy bằng tiền mặt hoặc chuyển khoản QR.' },
+  { icon: 'dat-truoc', title: 'Gọi món bằng mã', text: 'Đọc mã G1, R2, C1… ở quầy, có món trong vài phút.' },
+  { icon: 'combo', title: 'Combo trưa', text: '11h–13h có combo cơm gà kèm nước cho dân văn phòng.' },
+  { icon: 'cua-hang', title: 'Trạm gần bạn', text: 'Xem giờ mở cửa, chỉ đường và gọi Trạm gần nhất.', href: '/cua-hang' },
 ]
 
 export default async function Home() {
-  const [menu, promos, stores, settings] = await Promise.all([getMenu(), getPromotions(), getStores(), getSettings()])
-  const best = menu.filter((m) => m.bestSeller).slice(0, 8)
+  const [menu, cats, stores, settings] = await Promise.all([getMenu(), getCategories(), getStores(), getSettings()])
+  const combos = menu.filter((m) => categoryOf(m)?.slug === 'combo')
 
-  // Mô tả có cấu trúc cho Google: từng cửa hàng
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': stores.map((s) => ({
@@ -33,104 +37,139 @@ export default async function Home() {
     })),
   }
 
+  const tabs = cats
+    .filter((c) => menu.some((m) => categoryOf(m)?.id === c.id))
+    .map((c) => ({ slug: c.slug, name: c.name, icon: CAT_ICON[c.slug] || 'ga-ran' }))
+  const panels = Object.fromEntries(
+    tabs.map((t) => [
+      t.slug,
+      <div key={t.slug} className="grid grid--3">
+        {menu
+          .filter((m) => categoryOf(m)?.slug === t.slug)
+          .slice(0, 6)
+          .map((m) => (
+            <ItemCard key={m.id} item={m} hot />
+          ))}
+      </div>,
+    ]),
+  )
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="hero">
-        <div className="wrap hero__in">
-          <div>
-            <h1>
-              Ghé Trạm<span>Nạp liền</span>
-            </h1>
-            <p className="hero__lead">Gà rán giòn rụm & cơm gà nóng hổi – lấy liền tại quầy.</p>
-            <div className="btn-row">
-              <Link href="/menu" className="btn btn--yellow">
-                Xem menu
-              </Link>
-              <Link href="/cua-hang" className="btn btn--ghost">
-                Tìm Trạm gần bạn
-              </Link>
-            </div>
-            {settings.orderingEnabled && (
-              <p style={{ marginTop: 16 }}>
-                <Link href="/dat-truoc" style={{ color: '#fff', fontWeight: 700 }}>
-                  Đặt trước – tới là có →
-                </Link>
-              </p>
-            )}
-          </div>
-          <div className="hero__img">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/linh-vat.webp" alt="Chú Ròn – linh vật Trạm Gà Ròn" width={460} height={460} fetchPriority="high" />
-          </div>
+
+      {/* 2. Hero: chữ lớn mờ phía sau, món/linh vật ở giữa, 2 nút viên thuốc */}
+      <section className="hero2">
+        <div className="hero2__word" aria-hidden>GÀ RÒN</div>
+        <div className="hero2__art">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/linh-vat.webp" alt="Chú Ròn – linh vật Trạm Gà Ròn" width={420} height={420} fetchPriority="high" />
+        </div>
+        <h1 className="sr-only">{BRAND} – Gà rán giòn, cơm gà nóng. Ghé Trạm, nạp liền.</h1>
+        <p className="hero2__lead">Gà rán giòn rụm & cơm gà nóng hổi – lấy liền tại quầy.</p>
+        <div className="btn-row btn-row--center">
+          {settings.orderingEnabled ? (
+            <Link href="/dat-truoc" className="pill pill--solid">Đặt trước</Link>
+          ) : (
+            <Link href="/menu" className="pill pill--solid">Xem menu</Link>
+          )}
+          <Link href="/cua-hang" className="pill pill--line">Tìm Trạm gần bạn</Link>
         </div>
       </section>
 
-      {promos.length > 0 && (
+      {/* 3–4. Thanh danh mục + lưới thẻ món */}
+      <section className="section" id="menu">
+        <div className="wrap wrap--narrow">
+          <MenuTabs tabs={tabs} panels={panels} />
+          <p style={{ textAlign: 'center', marginTop: 22 }}>
+            <Link href="/menu" className="pill pill--line">Xem cả menu</Link>
+          </p>
+        </div>
+      </section>
+
+      {/* 5. Combo ưu đãi: thẻ ngang, vuốt được */}
+      {combos.length > 0 && (
         <section className="section">
-          <div className="wrap tickets">
-            {promos.slice(0, 2).map((p) => (
-              <Ticket key={p.id} promo={p} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {best.length > 0 && (
-        <section className="section" style={{ paddingTop: 8 }}>
-          <div className="wrap">
+          <div className="wrap wrap--narrow">
             <div className="section__head">
-              <h2>Món được ghé nhiều nhất</h2>
-              <Link href="/menu">Cả menu →</Link>
+              <h2 className="title-caps">Combo ưu đãi</h2>
+              <Link href="/menu#combo">Tất cả →</Link>
             </div>
-            <div className="grid">
-              {best.map((m) => (
-                <ItemCard key={m.id} item={m} hot />
-              ))}
-            </div>
+          </div>
+          <div className="deals">
+            {combos.map((c) => {
+              const img = imageOf(c, 'card')
+              return (
+                <article key={c.id} className="deal">
+                  <div className="deal__body">
+                    <span className="code" style={{ position: 'static', alignSelf: 'flex-start' }}>{c.code}</span>
+                    <h3>{c.name}</h3>
+                    <ul className="deal__list">
+                      {(c.includes || c.shortDesc || '').split('\n').filter(Boolean).map((l) => (
+                        <li key={l}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={`/brand/icons/${/nước|nuoc/i.test(l) ? 'nuoc' : /cơm/i.test(l) ? 'com-ga' : /khoai/i.test(l) ? 'combo' : 'ga-ran'}.svg`} alt="" width={18} height={18} />
+                          {l}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="deal__price">
+                      Giá combo: <b>{vnd(c.price)}</b>
+                    </p>
+                  </div>
+                  <div className="deal__img">
+                    {img ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={img.url} alt={img.alt} loading="lazy" />
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src="/brand/linh-vat.webp" alt="" loading="lazy" className="is-ph" />
+                    )}
+                  </div>
+                  <Link href={settings.orderingEnabled ? `/dat-truoc?mon=${c.slug}` : `/menu/${c.slug}`} className="pill pill--solid deal__btn">
+                    {settings.orderingEnabled ? 'Đặt trước' : 'Xem chi tiết'}
+                  </Link>
+                </article>
+              )
+            })}
           </div>
         </section>
       )}
 
-      {settings.orderingEnabled && (
-        <section className="section" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="notice" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
-              <span>
-                <b>Đặt trước – tới là có.</b> Chọn món, chọn giờ, ghé Trạm lấy liền, không phải chờ.
-              </span>
-              <Link href="/dat-truoc" className="btn btn--sm btn--red">Đặt trước</Link>
-            </div>
-          </div>
-        </section>
-      )}
-
+      {/* 6. Bốn thẻ dịch vụ */}
       <section className="section">
-        <div className="wrap">
-          <div className="section__head">
-            <h2>Trạm nào cũng sẵn sàng tiếp sức</h2>
-            <Link href="/cua-hang">Tất cả →</Link>
-          </div>
-          <div className="stations">
-            {stores.slice(0, 4).map((s) => (
-              <StationCard key={s.id} store={s} compact />
-            ))}
-          </div>
+        <div className="wrap wrap--narrow services">
+          {SERVICES.map((s) => {
+            const inner = (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/brand/icons/${s.icon}.svg`} alt="" width={52} height={52} />
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </>
+            )
+            return s.href ? (
+              <Link key={s.title} href={s.href} className="service">{inner}</Link>
+            ) : (
+              <div key={s.title} className="service">{inner}</div>
+            )
+          })}
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <h2>Vì sao chọn Trạm?</h2>
-          <div className="pillars">
-            {WHY.map((w) => (
-              <div key={w.title} className="pillar">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/brand/icons/${w.icon}.svg`} alt="" />
-                <h3>{w.title}</h3>
-                <p className="muted">{w.text}</p>
-              </div>
-            ))}
+      {/* 7. Khối kêu gọi cuối trang */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap wrap--narrow">
+          <div className="cta">
+            <h2 className="title-caps">Ghé Trạm – Nạp liền</h2>
+            <p>
+              Mỗi cửa hàng là một “Trạm”: chiên theo mẻ nhỏ, sốt pha tại bếp, gọi món bằng mã cho nhanh. Ghé vào là có ngay phần gà
+              giòn hay đĩa cơm gà đầy đặn.
+            </p>
+            <div className="btn-row btn-row--center">
+              <Link href="/menu" className="pill pill--solid">Xem menu</Link>
+              <Link href="/cau-chuyen" className="pill pill--line">Câu chuyện Trạm</Link>
+            </div>
           </div>
         </div>
       </section>
