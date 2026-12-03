@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Baloo_2, Be_Vietnam_Pro } from 'next/font/google'
 import Link from 'next/link'
+import Script from 'next/script'
 import React from 'react'
 
 import { BRAND, SITE_URL, clean, getSettings, getStores, stationLabel } from '@/lib/data'
@@ -10,7 +11,7 @@ import './styles.css'
 const body = Be_Vietnam_Pro({ subsets: ['vietnamese', 'latin'], weight: ['400', '500', '700'], variable: '--font-body', display: 'swap' })
 const display = Baloo_2({ subsets: ['vietnamese', 'latin'], weight: ['700', '800'], variable: '--font-display', display: 'swap' })
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${BRAND} | Gà rán giòn, cơm gà nóng – Ghé Trạm, nạp liền`, template: `%s · ${BRAND}` },
   description: `${BRAND} – gà rán giòn rụm, cơm gà nóng hổi, lấy liền tại quầy. Xem menu, giá và Trạm gần bạn.`,
@@ -21,6 +22,16 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.webmanifest',
 }
+
+// Đang dữ liệu mẫu: không cho Google lập chỉ mục (giá, địa chỉ mẫu không được lọt lên kết quả tìm kiếm).
+// Tắt "Đang dùng dữ liệu mẫu" trong /admin → Cài đặt chung là tự mở lại.
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings()
+  return settings.sampleMode ? { ...baseMetadata, robots: { index: false, follow: false } } : baseMetadata
+}
+
+// Mã GA4 (dạng G-XXXXXXX) đặt ở biến môi trường NEXT_PUBLIC_GA_ID trên Vercel; trống thì không tải gì.
+const GA_ID = /^G-[A-Z0-9]{4,20}$/.test(process.env.NEXT_PUBLIC_GA_ID || '') ? process.env.NEXT_PUBLIC_GA_ID : ''
 
 export const viewport: Viewport = { themeColor: '#FC6C04', width: 'device-width', initialScale: 1 }
 
@@ -121,6 +132,16 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           <Link href="/cua-hang" className="dock__main">Ghé Trạm</Link>
           <Link href="/khuyen-mai">Ưu đãi</Link>
         </nav>
+
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga4" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-track]');if(a)gtag('event','lien_he_'+a.getAttribute('data-track'),{link_url:a.href||''})},true);`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   )

@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next'
 
 import { SITE_URL, getMenu, getStores } from '@/lib/data'
 
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [menu, stores] = await Promise.all([getMenu(), getStores()])
   const now = new Date()
